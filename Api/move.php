@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/common.php'; method('POST'); $v=input(); transaction(function(&$db)use($v){$r=recordOf($db['records'],$v['id']??null); if($r['trashed']) fail('Record in trash'); $p=parentOf($db['records'],$v['parent']??null); $cursor=$p; $depth=0; while($cursor!==null){if($cursor===$r['id']||++$depth>50) fail('Invalid folder hierarchy'); $cursor=$db['records'][$cursor]['parent']??null;} $r['parent']=$p; $db['records'][$r['id']]=$r; return ['record'=>$r];});

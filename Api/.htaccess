@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(common\.php|database\.php|schema\.sql|README\.md)$">
+    Require all denied
+</FilesMatch>
